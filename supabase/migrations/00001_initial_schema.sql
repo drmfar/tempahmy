@@ -229,3 +229,32 @@ $$ language plpgsql security definer;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function handle_new_user();
+
+-- ─── GRANT Permissions ───────────────────────────────────────────────────
+-- Grant necessary permissions to Supabase API roles
+
+-- Grant schema usage
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+-- Profiles: authenticated can read all, update own
+GRANT SELECT ON profiles TO authenticated;
+GRANT UPDATE ON profiles TO authenticated;
+
+-- Rooms: authenticated can read, admin can modify (via RLS)
+GRANT SELECT ON rooms TO authenticated;
+GRANT ALL ON rooms TO service_role;
+
+-- Reservations: authenticated can read/insert/update own
+GRANT SELECT, INSERT, UPDATE ON reservations TO authenticated;
+
+-- Notifications: authenticated can read/update own
+GRANT SELECT, UPDATE ON notifications TO authenticated;
+
+-- Blocked Dates: authenticated can read, admin can modify (via RLS)
+GRANT SELECT ON blocked_dates TO authenticated;
+
+-- Service role gets full access (bypasses RLS)
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+
+-- Sequences need grants too for inserts with default uuid values
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO authenticated;

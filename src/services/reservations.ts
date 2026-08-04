@@ -1,5 +1,3 @@
-"use server";
-
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -60,6 +58,7 @@ export async function getReservationsByRoomAndDate(
   roomId: string,
   date: string
 ): Promise<Reservation[]> {
+  "use server";
   const supabase = await createClient();
 
   const { data, error } = await supabase
@@ -83,6 +82,7 @@ export async function getReservationsByRoomAndDate(
  * Lazily auto-completes any pending/approved reservations that have passed their end time.
  */
 export async function getMyReservations(): Promise<Reservation[]> {
+  "use server";
   const supabase = await createClient();
 
   const {
@@ -131,6 +131,7 @@ export async function getMyReservations(): Promise<Reservation[]> {
 export async function getReservationsByStatus(
   status: Reservation["status"]
 ): Promise<Reservation[]> {
+  "use server";
   const supabase = await createClient();
 
   const {
@@ -170,6 +171,7 @@ export interface ReservationFilters {
 export async function getAllReservations(
   filters?: ReservationFilters
 ): Promise<Reservation[]> {
+  "use server";
   const supabase = await createClient();
 
   // Authenticate
@@ -235,6 +237,7 @@ export interface AdminActionResult {
 export async function approveReservation(
   id: string
 ): Promise<AdminActionResult> {
+  "use server";
   const supabase = await createClient();
 
   // Auth & admin check
@@ -325,6 +328,7 @@ export async function rejectReservation(
   id: string,
   reason: string
 ): Promise<AdminActionResult> {
+  "use server";
   const supabase = await createClient();
 
   // Auth & admin check
@@ -384,6 +388,7 @@ export async function rejectReservation(
 export async function overrideReservation(
   id: string
 ): Promise<AdminActionResult> {
+  "use server";
   const supabase = await createClient();
 
   // Auth & admin check
@@ -461,6 +466,7 @@ export async function overrideReservation(
 export async function cancelReservation(
   id: string
 ): Promise<AdminActionResult> {
+  "use server";
   const supabase = await createClient();
 
   // Auth & admin check
@@ -599,6 +605,7 @@ async function notifyAdmins(
 export async function createReservation(
   formData: ReservationFormValues
 ): Promise<CreateReservationResult> {
+  "use server";
   const supabase = await createClient();
 
   // ── 1. Authenticate ──────────────────────────────────────────────────
@@ -762,6 +769,7 @@ export async function createReservation(
 export async function cancelMyReservation(
   reservationId: string
 ): Promise<{ success: boolean; error?: string }> {
+  "use server";
   const supabase = await createClient();
 
   // ── 1. Authenticate ──────────────────────────────────────────────────
